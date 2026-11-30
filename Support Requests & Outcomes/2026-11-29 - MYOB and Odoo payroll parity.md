@@ -2,6 +2,8 @@
 
 Veer requested a read-only investigation on 29 November 2026 (Australia/Perth). MYOB is the payroll baseline. The review covered the three staff in the recorded MYOB pay run for 21–27 November 2026, paid on 27 November, and their matching Odoo employee records. Veer is responsible for any follow-up. All system access was read-only.
 
+For the current configuration, MYOB cut-over figures and remaining work, see [Payroll and leave setup](<../Payroll Setup/Payroll and leave setup.md>). This investigation retains the dated evidence from the original review.
+
 ## Outcome
 
 The current setup has differences in scheduled hours, paid leave and accruals, and a gap in how back pay is mapped. The UK Central Wholesale company had no saved Odoo payslips or pay runs visible through the signed-in account. The numerical checks use the existing MYOB pay detail, saved Odoo rates and rules, and arithmetic outside both systems.
@@ -34,7 +36,34 @@ MYOB’s employee Leave tab and all three pay-item settings were rechecked. The 
 
 The previous Odoo inspection found three approved allocations dated 8 November for John and no accrual plan attached to any of them. The opening hours above are the stored days converted at the eight-hour day in use when inspected. Each difference is about four standard weeks of accrual. The dates and bases differ, so these are historical comparisons and the migration cut-off remains open.
 
-Odoo required identity verification during the first live checks on 30 November. Current plan links, balances and any accrual since the opening allocation still need to be verified. If the 29 November setup is still in place, Odoo needs approved accrual allocations linked to plans, with eligible hours and carry-over aligned to MYOB. Use the confirmed cut-off to include each eligible pay once and preserve the opening balances in hours.
+After identity verification, the live Odoo check on 30 November confirmed the 38-hour calendar and the three opening allocations. None had a plan attached. John had no saved payslips or recorded time off from 1 October through 30 November. Odoo processes leave accrual through approved allocations linked to accrual plans. Recreated payslips alone will leave these balances unchanged.
+
+## MYOB leave cut-over balances
+
+Checked on 30 November 2026. MYOB Business **Leave balance** report, grouped by leave type. The **Available hours** for the quarter ending 30 September match the **Opening hours** in the report from 1 October through 30 November. Figures below preserve report precision and are the source for an opening balance effective 1 October if the client adopts that cut-off.
+
+| Employee | Annual leave hours | Personal leave hours | Long service leave hours |
+| --- | ---: | ---: | ---: |
+| John | 11.689 | 507.280 | 286.800 |
+| Benjamin | 9.122 | 1.467 | 109.775 |
+| Susan | 58.764 | 82.330 | 85.075 |
+
+| Employee | Annual earned | Personal earned | Long service earned | Leave taken | 30 November closing hours (annual / personal / long service) |
+| --- | ---: | ---: | ---: | --- | --- |
+| John | 29.230 | 14.620 | 6.330 | None | 40.919 / 521.900 / 293.130 |
+| Benjamin | 29.769 | 14.889 | 6.447 | None | 38.891 / 16.356 / 116.222 |
+| Susan | 26.892 | 13.450 | 5.824 | 8.000 hours personal leave | 85.656 / 87.780 / 90.899 |
+
+The MYOB active employee list also includes Philip and Simona. Both employee Leave tabs showed no assigned leave items, neither appears on the leave report, and no Odoo employee record was found under either full name. Nitin has an Odoo employee profile without a contract start date and was absent from the active MYOB employee list. The proposed setup covers only the three payroll employees with verified leave records.
+
+### Manual Odoo setup proposed for Veer
+
+1. Replace the three fixed 8 November allocations for John with the verified opening hours effective 1 October. Keep the superseded records traceable and confirm they no longer contribute to the balance. Apply the same approach to Benjamin and Susan after checking John. Use the hour-based Australian Paid Time Off (`AU.PT`), Personal Leave (`AU.PL`) and Long Service Leave (`AU.LS`) types. The existing annual allocations use the day-based generic `LEAVE120` type.
+2. In **Time Off → Configuration → Accrual Plans**, set up a plan for each of those three types. Accrue in hours **Hourly**, based on worked time, with the first milestone starting immediately and unused hours carried over. Odoo stores five decimal places. The closest stored rates are **0.07692**, **0.03846** and **0.01667** leave hours per eligible hour, respectively.
+3. The three Australian paid leave types are currently classified as absences with **Eligible for Accrual Rate** off. Enable eligibility for the paid types used in MYOB and keep unpaid leave excluded. MYOB also excludes both overtime wage items from long service leave. Check overtime and back-pay accrual as exceptions, since the Odoo plan uses the calendar and eligible absence records. [Odoo accrual calculation](https://www.odoo.com/documentation/master/developer/reference/standard_modules/hr/time_off_allocation.html)
+4. In **Time Off → Management → Allocations**, enter the opening hours as regular allocations and assign the accrual plans as separate accrual allocations starting 1 October. Reconcile Odoo’s generated hours and recorded leave taken against the 30 November closing figures above. Use only the verified difference for any adjustment. Susan’s eight hours of personal leave is the only deduction shown in the October–November MYOB leave report. No leave requests for the three were visible in Odoo for that period.
+
+The dates and figures above provide the migration basis. Veer will make any agreed live changes manually. [MYOB payroll reports](https://www.myob.com/au/support/myob-business/reporting/payroll-reports) · [Odoo allocations](https://www.odoo.com/documentation/19.0/applications/hr/time_off/allocations.html) · [Odoo accrual plans](https://www.odoo.com/documentation/19.0/applications/hr/time_off/accrual_plans.html)
 
 ## Findings and recommended Odoo changes
 
