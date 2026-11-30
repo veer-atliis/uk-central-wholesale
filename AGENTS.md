@@ -53,6 +53,16 @@ Do not infer the configured GST reporting basis solely from the tax accounting b
 
 Quarterly BAS reporting does not by itself establish specific lodgement dates, tax-agent concessions, payment arrangements, or who prepares or lodges the BAS. Record these only when confirmed. Keep preparation, review, approval, lodgement, and payment status distinct.
 
+### Odoo chart of accounts
+
+Use the [Odoo chart of accounts export supplied by Veer on 30 November 2026](<Business Context/Sources/2026-11-30 - Odoo Chart of Accounts.xlsx>) as the running reference for UK Central Wholesale’s Odoo account codes, names, types and active status. When a newer chart of accounts for the business is supplied, save the original export as a dated source in `Business Context/Sources/` and update this link to point to it. Retain earlier exports as historical evidence. Use the MYOB chart of accounts for historical MYOB account details.
+
+### September 2026 opening trial balance
+
+On 30 November 2026, Veer confirmed that MYOB **6-2000 Telephone Expenses** and **6-4900 Mobile Phone Expenses** both map to Odoo **62800 Phone Expenses**. The 30 November Odoo export shows the existing name **Mobile Phone Expenses** for code 62800. **Phone Expenses** is the agreed name for cutover.
+
+When preparing the opening trial balance journal in Odoo, combine the two MYOB closing balances, preserving their debit or credit signs, and enter the net amount once against account **62800**. Keep both original MYOB lines available to reconcile the combined amount. See the [September trial balance record](<Go Live Files/AGENTS.md#september-trial-balance>).
+
 ## Documentation Areas
 
 Create only the folders required for the current task. Use this structure as a guide rather than creating empty folders in advance:
