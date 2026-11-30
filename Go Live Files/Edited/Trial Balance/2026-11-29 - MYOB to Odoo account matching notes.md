@@ -1,5 +1,36 @@
 # MYOB to Odoo account matching notes
 
+## September 2026 trial balance
+
+29 November 2026, Australia/Perth. Veer supplied a replacement MYOB trial balance for the 30 September close and intended 1 October financial cutover into Odoo Online. Veer is responsible for the mapping. The previous report period remains unverified. The September extract has 57 account lines and balances at **$2,308,525.52 debit and $2,308,525.52 credit**. The `report` tab matches the source lines in the same order. [Raw MYOB report](<../../Client Supplied/RAW - UK C - Trial Balance - September 2026.xlsx>) · [Edited workbook](<EDITTED - UK C - Trial Balance - September 2026.xlsx>)
+
+On `Account Matching`, rows 2–7 preserve Veer's entries. Rows 8–58 extend **Confidence Level (D)**, **Odoo Account Code (E)**, **Odoo Account Name (F)**, **Account (G)** and **Type (H)**. G combines the code and name once both are entered. There are **35 Certain**, **10 Unsure** and **12 Create New** rows. `Certain` denotes a clear mapping based on the available evidence. The Odoo names, codes and types carried forward come from the previous mapping, which used Veer's Odoo chart export. A fresh Odoo chart export was unavailable for this review. `Create New` codes are proposals pending availability and account setup. All 57 accounts match active detail entries in the [MYOB chart of accounts](<../../Client Supplied/UK Central Wholesale - MYOB Chart of Accounts 2026.xlsx>).
+
+### September mapping decisions
+
+| Row and MYOB code | Review |
+| --- | --- |
+| 8–9, `1-2110` and `1-2120` | `13450` and `13460` remain candidates. Confirm the asset classes against the fixed asset register. |
+| 19, `2-1530` | A/P Accrual – Inventory is **$42,157.75 debit**. Confirm whether the items belong in `21210 Goods Received not Billed` from receipts, bills and period-end reversals. |
+| 20–22, `2-1550`, `2-3000`, `2-6000` | Retained the proposals for dedicated PDW loan, director loan and long service leave provision accounts. Codes and types remain open. PDW now shows **$171,968.54 credit**. MYOB classifies PDW as Other Liability and the other two accounts as Long Term Liability. Confirm the loan terms and provision schedule before selecting the Odoo types. |
+| 23, `3-3000` | Confirm whether `31100 Capital Investment` represents ordinary share capital. |
+| 24, `3-4000` | Dividend Provision now shows **$511,070.52 debit** (previous workbook $529,228.78 credit). Left the destination open pending the MYOB ledger, year-end journals and dividend resolution. The earlier `34000` proposal requires review. |
+| 29, 33–34, `5-5001`, `5-5005`, `5-8500` | Review the freight adjustment **$23,722.85 credit**, duty **$19,266.06 credit** and shrinkage **$1,600.64 credit** against source transactions. `56140` is a proposed code. `62550` would report shrinkage in Expenses while MYOB reports it in Cost of Sales. |
+| 57, `8-4000` | Employee Contribution FBT is new in the September report, with **$5,228.11 credit**. MYOB classifies it as Other Income. That is the proposed type. Check the Odoo chart and the source journal before selecting a code and name. |
+| 58, `9-3000` | The **$30,804.75 debit** is labelled Income Tax Expense. Check whether `92000 Income Tax Paid` records tax expense or payments and instalments. |
+
+The September extract omits Deposit Clearing (`1-1210`), Payroll Clearing (`1-1230`), Computer Expenses (`6-2500`) and Staff Training Expenses (`6-4500`). The [clearing-account note](<2026-11-29 - Clearing accounts and customer down payments.md>) retains the previous-period investigation.
+
+### Checks before preparing the opening journal
+
+- Reconcile the September Trade Debtors **$368,250.86 debit** and Trade Creditors **$2,298.53 credit** controls against the open items already imported. Confirm what is already represented in Odoo before preparing the opening journal.
+- Reconcile the **$234,170.90 debit** for `1-1320 Inventory` and the **$53,417.05 credit** for `1-1325 Inventory Adjustment` to the opening-stock accounting. Veer's existing mappings to `11330` and `52000` are preserved. MYOB classifies `1-1325` as Other Current Asset, while Odoo `52000` is Cost of Revenue. Review that difference and whether Odoo already contains related opening entries. [Inventory valuation investigation](<../../../Support Requests & Outcomes/2026-11-02 - Inventory valuation journal investigation.md>)
+- Check the GST, PAYG and superannuation balances against the September records. `2-1490` is **$519.01 debit** in a payroll liability account. The map to `21400 Superannuation` identifies the account, while the balance still needs reconciliation.
+
+## Previous workbook and historical mapping analysis
+
+The figures, row numbers and recommendations below relate to the superseded `Trial Balance Template - Odoo Go-Live.xlsx`. Refer to the September section for the current balances and mapping decisions.
+
 29 November 2026, Australia/Perth. Veer requested the remaining mappings on **Account Matching**, rows 10–61. The workbook marks rows **Certain**, **Unsure** or **Create New**. Row 35 has a proposed code and is marked **Unsure** because the source transactions may change the treatment. Codes for proposed accounts are provisional until confirmed available in Odoo. The underlying MYOB figures total **$2,428,977.97** on each side of the trial balance.
 
 ## Rows needing a decision
@@ -40,5 +71,5 @@ Leave **Allow Reconciliation** off for these profit and loss accounts, consisten
 
 ## Source records
 
-- [Trial Balance Template - Odoo Go-Live.xlsx](<Trial Balance Template - Odoo Go-Live.xlsx>), **Account Matching**, rows 10–61, and the corresponding **Sheet1** debit and credit amounts.
+- `Trial Balance Template - Odoo Go-Live.xlsx`, **Account Matching**, rows 10–61, and the corresponding **Sheet1** debit and credit amounts, reviewed before removal from the active folder.
 - `Account (account.account).xlsx`, supplied by Veer on 29 November 2026. Existing account codes, names and types follow **Sheet1** of the export.

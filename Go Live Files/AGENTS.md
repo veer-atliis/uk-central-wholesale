@@ -2,6 +2,12 @@
 
 Read the repository's [main agent guide](../AGENTS.md) first. This file adds instructions and retained history for go-live files. It is internal documentation, not a client deliverable. Veer is responsible for this work; Nitin is the primary client contact. The environment is Odoo Online.
 
+## September trial balance
+
+On 29 November 2026, Veer selected the [raw September MYOB trial balance](<Client Supplied/RAW - UK C - Trial Balance - September 2026.xlsx>) as the source for the 30 September 2026 closing balances and the intended 1 October financial cutover into Odoo. The [edited September workbook](<Edited/Trial Balance/EDITTED - UK C - Trial Balance - September 2026.xlsx>) is the active mapping file. Its `report` sheet matches the 57 MYOB account lines and balances to the cent. Use the [MYOB chart of accounts](<Client Supplied/UK Central Wholesale - MYOB Chart of Accounts 2026.xlsx>) for account identity and classification. The earlier template is superseded. Its different balances were excluded from the September workbook.
+
+The [mapping notes](<Edited/Trial Balance/2026-11-29 - MYOB to Odoo account matching notes.md>) record open account decisions and checks before posting. Veer reported that the contacts, open AR/AP and stock imports had already been implemented and excluded those files from this review. The September trial balance work so far covers file verification and account mapping. The opening journal remains pending.
+
 ## Authoritative stocktake quantities
 
 **Veer's latest instruction on 2 November 2026 makes the Stocktake sheet in Client Supplied/UK_Central_Wholesale_-_Stocktake_1_Oct_2026.xlsx the authority for stocktake products and quantities. This supersedes his earlier nomination of the _with_Last_Cost workbook during this chat.**

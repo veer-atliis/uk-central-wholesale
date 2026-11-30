@@ -1,5 +1,7 @@
 # Clearing accounts and customer down payments
 
+**September trial balance update, 29 November 2026.** The replacement report omits `1-1210 Deposit Clearing Account` and `1-1230 Payroll Clearing Account`. The discussion and amounts below relate to the previous workbook and are retained for reference. See the [current September mapping](<2026-11-29 - MYOB to Odoo account matching notes.md#september-2026-trial-balance>).
+
 29 November 2026, Australia/Perth. UK Central Wholesale is mapping its MYOB trial balance to Odoo Online. Veer is responsible for the mapping. The recommendations below are based on the supplied workbooks and require the transaction and settings checks listed here before posting opening balances.
 
 ## Deposit Clearing Account (MYOB 1-1210)
@@ -30,5 +32,5 @@ Confirm the live selection by searching for **Downpayment Account** in Settings.
 
 ## Source records
 
-- [Trial Balance Template - Odoo Go-Live.xlsx](<Trial Balance Template - Odoo Go-Live.xlsx>), **Sheet1** and **Account Matching**, rows 4 and 5. The amounts are the workbook’s displayed debit and credit figures. Tie each open item to evidence at the migration cut-off before posting so a later bank match can clear it without duplicating a receipt or payout.
+- Superseded `Trial Balance Template - Odoo Go-Live.xlsx`, **Sheet1** and **Account Matching**, rows 4 and 5. The amounts are the workbook’s displayed debit and credit figures. Tie each open item to evidence at the migration cut-off before posting so a later bank match can clear it without duplicating a receipt or payout.
 - `Account (account.account).xlsx`, supplied by Veer on 29 November 2026, **Sheet1**. The export provides account codes, names, types and reconciliation flags. Confirm live journal assignments and settings in Odoo.
